@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Simple Number Checker</h2>
+        <input type="number" id="num" placeholder="Enter a number">
+        <button onclick="checkNumber()">Check</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkNumber() {
+            const num = document.getElementById('num').value;
+            const result = document.getElementById('result');
+            
+            if (num === '') {
+                result.textContent = 'Please enter a number!';
+                return;
+            }
+            
+            const number = parseInt(num);
+            if (number % 2 === 0) {
+                result.textContent = `${number} is EVEN`;
+            } else {
+                result.textContent = `${number} is ODD`;
+            }
+        }
+    </script>
+</body>
+</html>
